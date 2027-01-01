@@ -12,12 +12,13 @@
 }
 
 :root {
-  --paper: #e9e8e1;
-  --inset: #dfded6;
-  --ink: #181916;
-  --muted: #53544f;
-  --line: #c5c4bb;
-  --accent: #ff5900;
+  color-scheme: dark;
+  --paper: #212220;
+  --inset: #181917;
+  --ink: #e7e6df;
+  --muted: #bcbcb5;
+  --line: #42433f;
+  --accent: #ff671e;
   --mono: "JetBrains Mono", monospace;
   --space: clamp(3.75rem, 7.6vw, 7.75rem);
   background: var(--paper);
@@ -37,7 +38,7 @@ button {
   cursor: pointer;
   font: inherit;
 }
-:focus-visible { outline: 3px solid #2772ce; outline-offset: 4px; }
+:focus-visible { outline: 3px solid #83bafc; outline-offset: 4px; }
 [hidden], .symbols { display: none !important; }
 svg {
   width: 1em;
@@ -78,7 +79,7 @@ nav a, .toggle, footer p a { gap: .33rem; }
 nav a svg, .inline svg, footer p a svg { width: .85em; height: .85em; }
 .studio { padding-left: clamp(1.35rem, 2.9vw, 3rem); border-left: 1px solid var(--line); }
 .studio strong { font-weight: 700; }
-nav a:hover, .inline:hover, footer p a:hover, li a:hover { color: #b33c00; }
+nav a:hover, .inline:hover, footer p a:hover, li a:hover { color: #ff8a4f; }
 
 /* Title and technical drawing */
 .hero { position: relative; isolation: isolate; background: var(--paper); }
@@ -87,7 +88,7 @@ nav a:hover, .inline:hover, footer p a:hover, li a:hover { color: #b33c00; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(#bebdb4 .9px, transparent 1px) center / 19px 19px;
+  background: radial-gradient(#4a4b46 .9px, transparent 1px) center / 19px 19px;
   mask-image: linear-gradient(90deg, transparent 24%, #000 65%, #000 88%, #0008);
 }
 .hero-inner {
@@ -147,7 +148,7 @@ p:not(.label) { color: var(--muted); }
   font-weight: 590;
   letter-spacing: -.02em;
   height: 3.45rem;
-  border: 1px solid #acaca3;
+  border: 1px solid #686964;
   border-radius: .48rem;
   padding: 0 1.4rem;
   gap: .68rem;
@@ -158,13 +159,20 @@ p:not(.label) { color: var(--muted); }
 .button.primary { background: var(--accent); color: #100e0a; border-color: var(--accent); gap: 1.65rem; }
 .button:hover { border-color: var(--ink); background: var(--inset); }
 .button.primary:hover { background: #ff762e; border-color: #ff762e; }
-figure { width: 104%; margin-left: -1%; position: relative; mix-blend-mode: multiply; }
-.drawing { width: 100%; height: auto; display: block; }
+figure { width: 104%; margin-left: -1%; position: relative; }
+.drawing {
+  width: 100%;
+  height: auto;
+  display: block;
+  /* Reverse the ink on the drawing and retain the orange key. */
+  filter: invert(1) hue-rotate(180deg) saturate(1.35) contrast(1.06) brightness(.88);
+  mix-blend-mode: screen;
+}
 figcaption {
   position: absolute;
   right: 4%;
   bottom: 3.5%;
-  color: #606057;
+  color: var(--muted);
   font-weight: 500;
   font-size: .72rem;
   letter-spacing: .065em;
@@ -176,8 +184,8 @@ figcaption span { width: 2.25rem; height: 1px; background: currentColor; }
   clip-path: polygon(0 65%, 9% 37%, 30% 23%, 45% 30%, 86% 2%, 100% 6%, 95% 23%, 59% 53%, 56% 83%, 33% 100%, 10% 94%);
 }
 .try-key:focus-visible { background: #ff590044; }
-figure:has(:focus-visible) { outline: 2px solid #2772ce; }
-figure:has([aria-pressed="true"]) figcaption { color: #a53700; }
+figure:has(:focus-visible) { outline: 2px solid #83bafc; }
+figure:has([aria-pressed="true"]) figcaption { color: var(--accent); }
 
 /* Feature index */
 .features {
@@ -207,7 +215,7 @@ article p, li p { line-height: 1.6; letter-spacing: -.012em; }
 .section h2 { font-size: clamp(2.4rem, 3.65vw, 3.55rem); line-height: 1.05; }
 .split > div:first-child p:not(.label) { max-width: 26em; font-size: 1.1rem; letter-spacing: -.014em; }
 .inline { display: inline-flex; margin-top: 1.8rem; gap: .6rem; letter-spacing: -.02em; font-weight: 600; }
-.inline svg { color: #ce4900; }
+.inline svg { color: var(--accent); }
 pre, code { font: .9em/1.7 var(--mono); }
 p code { color: var(--ink); }
 pre {
@@ -218,9 +226,10 @@ pre {
 }
 .console {
   min-width: 0;
-  background: #20211f;
+  background: var(--inset);
+  border: 1px solid var(--line);
   border-radius: .75rem;
-  color: #f8f8f3;
+  color: var(--ink);
   --pad: clamp(1rem, 2vw, 2rem);
   align-self: start;
 }
@@ -245,7 +254,7 @@ pre {
   font-size: .8rem;
   border-radius: .3rem;
   background: var(--ink);
-  color: white;
+  color: var(--inset);
   white-space: nowrap;
 }
 .console > pre, .response { padding: 1.35rem var(--pad); }
@@ -262,7 +271,7 @@ li::before {
   left: 0;
   top: .2rem;
   font: 600 .85rem var(--mono);
-  color: #af4000;
+  color: var(--accent);
 }
 li + li { margin-top: 2rem; }
 h3 { margin: 0 0 .7rem; font-size: 1.18rem; }
