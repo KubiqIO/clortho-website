@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clortho — Open-source, self-hosted license server by Kubiq</title>
+  <meta name="description" content="Issue and validate software license keys with Clortho, an open-source licensing API by Kubiq. Self-host with Go and PostgreSQL and verify licenses offline.">
+  <meta name="theme-color" content="#faf9f5">
+  <link rel="canonical" href="https://clortho.com/">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://clortho.com/">
+  <meta property="og:title" content="Clortho — Self-hosted license server">
+  <meta property="og:description" content="An open-source API for software licensing and subscriptions. Built by Kubiq with Go and PostgreSQL.">
+  <meta property="og:image" content="https://clortho.com/assets/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Clortho by Kubiq. An orange license key and a stack of servers.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "Clortho",
+      "description": "A self-hosted license server for software license keys and subscriptions.",
+      "url": "https://clortho.com/",
+      "programmingLanguage": "Go",
+      "codeRepository": "https://github.com/KubiqIO/clortho",
+      "license": "https://github.com/KubiqIO/clortho/blob/main/LICENSE",
+      "publisher": { "@type": "Organization", "name": "Kubiq", "url": "https://kubiq.io/" }
+    }
+  </script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></symbol>
+    <symbol id="arrow" viewBox="0 0 20 20"><path d="M2 10h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48.99.1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.17 0 0 1.01-.32 3.3 1.23a11.55 11.55 0 0 1 6.02 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.31c0 .32.22.69.83.58A12 12 0 0 0 12 .3Z"/>
+    </symbol>
+    <symbol id="copy" viewBox="0 0 20 20"><rect x="7" y="7" width="10" height="11" rx="1.5"/><path d="M13 4V3a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h.5"/></symbol>
+  </svg>
+  <a href="#main" class="skip">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="assets/mark.svg" width="36" height="40" alt="">Clortho</a>
+      <button class="toggle" hidden aria-expanded="false" aria-controls="nav">
+        Menu <svg aria-hidden="true"><path d="M1 5h18M1 14h18"/></svg>
+      </button>
+      <nav aria-label="Main" id="nav">
+        <a href="#features">Features</a>
+        <a href="#api">API example</a>
+        <a href="#quickstart">Quickstart</a>
+        <a href="https://github.com/KubiqIO/clortho#readme">Docs <svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a class="studio" href="https://kubiq.io/">By <strong>Kubiq</strong> <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap hero-inner">
+        <div class="pitch">
+          <p class="label">Open source <span>/</span> MIT license</p>
+          <h1 id="title">Self-hosted<br>license server<span>.</span></h1>
+          <p class="summary">Clortho is a lightweight API for managing software licenses and subscriptions. Issue keys, control feature access, and verify licenses offline.</p>
+          <div class="actions">
+            <a class="button primary" href="#quickstart">Get started <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="button" href="https://github.com/KubiqIO/clortho"><svg aria-hidden="true"><use href="#github"/></svg>View on GitHub</a>
+          </div>
+        </div>
+        <figure>
+          <img class="drawing" src="assets/license-server.webp" width="1448" height="1086" fetchpriority="high" alt="A key lined up with the keyhole on a stack of three servers.">
+          <button class="try-key" hidden aria-label="Try the key" aria-pressed="false"></button>
+          <figcaption aria-live="polite">Fig. 01 <span></span> License check</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="features" aria-label="Features">
+      <div class="wrap features">
+        <article>
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M14.1 17.2a10.2 10.2 0 1 1 6.7 5.3L17 26h-5v4H8v3H2v-4z"/>
+            <circle class="accent" cx="25" cy="10" r="2.4"/>
+          </svg>
+          <h2>License management</h2>
+          <p>Issue, update, and revoke perpetual, timed, or trial keys. Import existing keys without changing them.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M3 8h7m6 0h17M3 18h18m6 0h6M3 28h9m6 0h15"/>
+            <circle cx="13" cy="8" r="3.4"/><circle class="accent" cx="24" cy="18" r="3.4"/><circle cx="15" cy="28" r="3.4"/>
+          </svg>
+          <h2>Feature control</h2>
+          <p>Choose which features and releases a key unlocks. Share feature definitions across products.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <path d="m18 2 13 5v10q0 10-13 17Q5 27 5 17V7z"/><path class="accent" d="m12 17 4 4 8-8"/>
+          </svg>
+          <h2>Offline verification</h2>
+          <p>Verify an Ed25519-signed token locally so your app can check access even when it’s offline.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <rect x="3" y="4" width="30" height="11" rx="2"/><rect x="3" y="21" width="30" height="11" rx="2"/>
+            <path d="M17 9.5h10M17 26.5h10"/><path class="accent" stroke-width="3.5" d="M9 9.5h.1M9 26.5h.1"/>
+          </svg>
+          <h2>Your infrastructure</h2>
+          <p>Run the Go server with PostgreSQL on your own hardware. Keep license data and check logs in your database.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="api" class="section">
+      <div class="wrap split">
+        <div>
+          <p class="label">API example</p>
+          <h2>Check a license<span>.</span></h2>
+          <p>Replace the sample key in <code>X-License-Key</code> with one you’ve issued. Add a feature or version to check access. Clortho returns the result, expiry date, and a signed token.</p>
+          <a class="inline" href="https://github.com/KubiqIO/clortho#api-usage">Read the API docs <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+        <div class="console">
+          <div class="console-head">
+            <span>Example request</span>
+            <div class="scenarios" role="group" aria-label="Example request" hidden>
+              <button aria-pressed="true" data-example="valid">Valid</button>
+              <button aria-pressed="false" data-example="expired">Expired</button>
+              <button aria-pressed="false" data-example="feature">Missing feature</button>
+            </div>
+            <button class="copy" data-copy="request" hidden aria-label="Copy request"><span role="status"></span><svg aria-hidden="true"><use href="#copy"/></svg></button>
+          </div>
+          <pre><code id="request">curl -H <span>'X-License-Key: <b id="key">DEMO-7H2K9</b>'</span> \
+  <span>'http://localhost:8080/check<b id="params"></b>'</span></code></pre>
+          <div class="response" aria-live="polite">
+            <div class="label-small">Example response <span>200 OK</span></div>
+            <pre><code>{
+  "valid": <b id="valid">true</b>,
+  "expires_at": <span id="expiry">null</span>,<span id="reason"></span>
+  "token": <span>"eyJhbGciOiJFZERTQSJ9…"</span>
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart" class="section">
+      <div class="wrap split">
+        <div>
+          <p class="label">Quickstart</p>
+          <h2>Run Clortho locally<span>.</span></h2>
+          <p>Start with Go and an empty PostgreSQL database. Clortho applies migrations on startup and listens on port <code>8080</code> by default.</p>
+          <a class="inline" href="https://github.com/KubiqIO/clortho#getting-started">Full setup guide <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+        <ol>
+          <li>
+            <h3>Clone the repository</h3>
+            <div class="command"><pre><code id="clone">git clone https://github.com/KubiqIO/clortho.git
+cd clortho
+cp config.yaml.example config.yaml</code></pre><button class="copy" data-copy="clone" hidden aria-label="Copy setup commands"><span role="status"></span><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
+          </li>
+          <li>
+            <h3>Configure the server</h3>
+            <p>Set <code>database_url</code> and a random <code>admin_secret</code> in <code>config.yaml</code>. For offline use, <a href="https://github.com/KubiqIO/clortho#generate-signing-keys">generate signing keys</a> that persist across restarts.</p>
+          </li>
+          <li>
+            <h3>Start the API</h3>
+            <div class="command"><pre><code id="start">go run ./cmd/server</code></pre><button class="copy" data-copy="start" hidden aria-label="Copy start command"><span role="status"></span><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="assets/mark.svg" width="26" height="29" alt="">Clortho</a>
+      <p>An open-source project by <a href="https://kubiq.io/">Kubiq <svg aria-hidden="true"><use href="#external"/></svg></a></p>
+      <nav aria-label="Project">
+        <a href="https://github.com/KubiqIO/clortho">GitHub</a>
+        <a href="https://github.com/KubiqIO/clortho/blob/main/LICENSE">MIT License</a>
+        <a href="#top">Back to top ↑</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
